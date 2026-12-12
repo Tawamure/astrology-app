@@ -15,7 +15,7 @@ class HoroscopeTests(unittest.TestCase):
             "\n".join(
                 f"今日は心を落ち着けて、自分の歩幅を大切に。"
                 f"焦らなくても、答えは少しずつ見えてきます。{number}"
-                for number in range(365)
+                for number in range(366)
             ),
             encoding="utf-8",
         )
@@ -74,10 +74,13 @@ class HoroscopeTests(unittest.TestCase):
             ["2025-12-12", "2026-12-12"],
         )
 
-    def test_requires_exactly_365_nonempty_messages(self) -> None:
-        (self.data_dir / "messages.txt").write_text("一つだけ\n", encoding="utf-8")
+    def test_requires_exactly_366_nonempty_messages(self) -> None:
+        (self.data_dir / "messages.txt").write_text(
+            "\n".join(f"メッセージ{number}" for number in range(365)),
+            encoding="utf-8",
+        )
 
-        with self.assertRaisesRegex(ValueError, "365件"):
+        with self.assertRaisesRegex(ValueError, "366件"):
             main.read_messages(self.data_dir)
 
     def test_messages_are_between_40_and_60_characters(self) -> None:

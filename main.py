@@ -48,13 +48,13 @@ def read_messages(data_dir: Path) -> list[str]:
         raise FileNotFoundError(f"メッセージファイルがありません: {path}")
 
     messages = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()]
-    if len(messages) != 365 or any(not message for message in messages):
-        raise ValueError("messages.txtには空行なしで365件のメッセージが必要です。")
+    if len(messages) != 366 or any(not message for message in messages):
+        raise ValueError("messages.txtには空行なしで366件のメッセージが必要です。")
     return messages
 
 
 def choose_zodiac(input_fn: Callable[[str], str] = input) -> str:
-    print("星座を選んでください:")
+    print("はじめまして。まずは最初にあなたの星座を選んでください。")
     for number, sign in enumerate(ZODIAC_SIGNS, start=1):
         print(f"{number}. {sign}")
 
