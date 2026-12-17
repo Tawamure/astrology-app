@@ -12,7 +12,13 @@ python main.py
 
 ## Web版（GitHub Pages）
 
-Web版は`docs/`から配信します。誕生日と履歴は利用者ごとのブラウザの`localStorage`にだけ保存し、サーバーには送信しません。ブラウザや端末を変えた場合、保存内容は引き継がれません。`data/settings.json`と`data/history.json`はデスクトップ版のローカルデータで、Git追跡対象外です。ファイル自体は各自のPCに残してください。
+公開URL: <https://tawamure.github.io/astrology-app/>
+
+Web版は`docs/`から配信します。初回アクセス時に誕生月と誕生日を入力してください。年の入力は不要で、2月29日も指定できます。保存後は今日の運勢が表示され、歯車アイコンから誕生日を変更できます。
+
+誕生日と履歴は各自のブラウザの`localStorage`の中だけに保存され、サーバーには送信されません。ブラウザや端末を変えた場合、保存内容は引き継がれません。運勢は月ごとには出し分けず、今日のメッセージを表示します。同じ日の運勢は履歴に保存され、再読み込み後も同じ内容が表示されます。
+
+`data/settings.json`と`data/history.json`はデスクトップ版のローカルデータで、Git追跡対象外です。ファイル自体は各自のPCに残してください。
 
 Web版の公開データは`docs/data/messages.txt`と`docs/data/zodiac_ranges.json`です。内容を変更した場合は、デスクトップ版の`data/`にある同名ファイルと両方を更新してください。設定・履歴ファイルや`messages-combinatorial.txt`を`docs/`に置かないでください。
 
