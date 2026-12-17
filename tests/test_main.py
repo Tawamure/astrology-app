@@ -191,6 +191,34 @@ class HoroscopeTests(unittest.TestCase):
 
         self.assertTrue(all(40 <= len(message) <= 60 for message in messages))
 
+    def test_saves_birthdate_and_derived_zodiac(self) -> None:
+        zodiac = main.save_birthdate(self.data_dir, 4, 20)
+
+        settings = json.loads((self.data_dir / "settings.json").read_text(encoding="utf-8"))
+        self.assertEqual(zodiac, "牡牛座")
+        self.assertEqual(
+            settings,
+            {"birth_month": 4, "birth_day": 20, "zodiac": "牡牛座"},
+        )
+
+    def test_rejects_invalid_birthdate_when_saving(self) -> None:
+        with self.assertRaisesRegex(ValueError, main.INVALID_BIRTHDATE_MESSAGE):
+            main.save_birthdate(self.data_dir, 2, 30)
+
+    def test_history_display_order_is_ascending_without_mutating_records(self) -> None:
+        records = [
+            {"date": "2026-12-14", "zodiac": "牡羊座", "message": "新しい"},
+            {"date": "2026-12-12", "zodiac": "牡牛座", "message": "古い"},
+        ]
+
+        display_records = main.history_in_chronological_order(records)
+
+        self.assertEqual(
+            [record["date"] for record in display_records],
+            ["2026-12-12", "2026-12-14"],
+        )
+        self.assertEqual(records[0]["date"], "2026-12-14")
+
 
 if __name__ == "__main__":
     unittest.main()
